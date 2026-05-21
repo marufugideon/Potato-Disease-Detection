@@ -1,12 +1,31 @@
-@article{JTSCM1054,
-	author = {Tracey McKay and Babra Duri and Ashley Gunter},
-	title = {Navigating the challenges of public transport and urban mobility in Thohoyandou, South Africa},
-	journal = {Journal of Transport and Supply Chain Management},
-	volume = {18},
-	number = {0},
-	year = {2024},
-	keywords = {public transport; mini-bus taxi; Thohoyandou; transport infrastructure; drivers; safety},
-	abstract = {Background: Transport systems are an essential feature of functional urban settlements. Yet, almost all of South Africa’s secondary cities and small towns lack a true public transportation system. Because of this, quasi-public, privately operated mini-bus taxis are the main form of transport for most urban residents. Thohoyandou, Limpopo, a town of over 70 000 people, is a typical South African town in this regard.Objectives: The purpose of this research was to understand passenger experiences of mini-bus taxis in Thohoyandou, Limpopo province, South Africa.Method: This study used semi-structured interviews to explore the mobility challenges faced by the residents of Thohoyandou.Results: This study revealed several negative aspects impacting passenger experiences. Passengers consistently reported concerns regarding driver’s behaviour that compromised safety and security. This included overloading of vehicles and disregard for traffic regulations. Passengers also highlighted the challenges posed by poor transport infrastructure and a lack of reliable service. Collectively, these factors contribute to limited mobility options, increased transportation costs and a reduced quality of life. Furthermore, the shortcomings of mini-bus taxi services disproportionately affect people with disability, who already face significant societal barriers, further marginalising them within the transportation system.Conclusion: The government should increase investment in transport infrastructure, the enforcement of traffic laws and better driver training. However, a strong government combined with much political will is required if passengers and safety are to be the main priorities of the mini-bus taxi industry.Contribution: This study highlights challenges faced by public transport users in Thohoyandou, where mini-bus taxis serve as the main mode of transport. The challenges experienced by transport users not only reduce their mobility but also contribute to marginalisation of vulnerable groups, especially people with disability.},
-	issn = {1995-5235},	pages = {9},	doi = {10.4102/jtscm.v18i0.1054},
-	url = {https://jtscm.co.za/index.php/jtscm/article/view/1054}
-}
+# Overview
+- An AI-powered potato disease detection system which analyses potato leaves, Early Blight and Late Blight diseases, predicting if there is disease presence
+
+# Features
+- Image upload
+- Image Analysis
+- Disease Detection
+- Recommendations
+
+# Installation
+1. Clone the repository:
+git clone https://github.com/marufugideon/Potato-Disease-Detection.git
+
+2. Open the project folder:
+cd Potato-Disease-Detection
+
+3. Create virtual environment:
+python -m venv venv
+
+4. Activate virtual environment:
+### Windows
+venv\Scripts\activate
+
+5. Install dependencies:
+pip install -r requirements.txt
+
+6. Run the application:
+python app.py
+
+# Developer
+- Gideon Marufu +263 78 686 7177
