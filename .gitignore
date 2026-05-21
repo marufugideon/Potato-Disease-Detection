@@ -9,7 +9,7 @@ __pycache__/
 *.ipynb
 .ipynb
 upload/
-uploads/
+static/uploads/
 *.jpg
 *.png
 *.jpeg
