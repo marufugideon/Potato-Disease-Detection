@@ -1,0 +1,216 @@
+/* Modern Agriculture-themed Styles */
+:root {
+    --primary-green: #4CAF50;
+    --dark-green: #388E3C;
+    --light-green: #C8E6C9;
+    --soil-brown: #5D4037;
+    --warning-red: #E53935;
+    --white: #FFFFFF;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('background.jpeg');
+    color: #333;
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+  }
+  
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  
+  h1 {
+    color: var(--soil-brown);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  
+  .subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+  
+  .upload-container {
+    text-align: center;
+    margin: 2rem 0;
+  }
+  
+  .upload-area {
+    border: 2px dashed #ccc;
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+    background-color: rgba(249, 249, 249, 0.9);
+  }
+  
+  .upload-area.highlight {
+    border-color: var(--primary-green);
+    background-color: rgba(76, 175, 80, 0.1);
+  }
+  
+  .upload-area i {
+    font-size: 3rem;
+    color: var(--primary-green);
+    margin-bottom: 1rem;
+  }
+  
+  #file-info {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-top: 1rem;
+    gap: 8px;
+  }
+  
+  #file-name {
+    font-weight: 500;
+    color: var(--soil-brown);
+  }
+  
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .btn-primary {
+    background-color: var(--primary-green);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--dark-green);
+    transform: translateY(-2px);
+  }
+  
+  .btn-secondary {
+    background-color: var(--soil-brown);
+    color: white;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #4E342E;
+  }
+  
+  .image-preview {
+    text-align: center;
+    margin: 2rem 0;
+  }
+  
+  .image-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 1rem 0;
+  }
+  
+  .result-card {
+    background-color: rgba(248, 249, 250, 0.9);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem auto;
+    border-left: 4px solid var(--primary-green);
+    animation: fadeIn 0.5s ease-in;
+    text-align: center;
+    max-width: 600px;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .disease-info {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: left;
+  }
+  
+  .treatment, .prevention {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-left: 3px solid var(--primary-green);
+  }
+  
+  .treatment h5, .prevention h5 {
+    color: var(--soil-brown);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .treatment ul, .prevention ul {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+  
+  .treatment li, .prevention li {
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+  
+  .spinner {
+    display: none;
+    margin: 1rem auto;
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top: 4px solid var(--primary-green);
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  @media (max-width: 768px) {
+    body {
+      padding: 1rem;
+      background-attachment: scroll;
+    }
+    
+    .container {
+      padding: 1.5rem;
+      backdrop-filter: none;
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+    }
+    
+    .upload-area {
+      padding: 2rem 1rem;
+    }
+  }

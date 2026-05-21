@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potato Disease Detection | AI Agriculture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-leaf"></i> Potato Disease Detection</h1>
+        <p class="subtitle">Upload an image of potato leaves to detect Early Blight or Late Blight diseases</p>
+        
+        <div class="upload-container">
+            <form method="POST" enctype="multipart/form-data" id="upload-form">
+                <div class="upload-area" id="drop-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop your image here or click to browse</p>
+                    <div id="file-info">
+                        <i class="fas fa-file-image"></i> 
+                        <span id="file-name">No file selected</span>
+                    </div>
+                    <input type="file" name="file" id="file-input" accept="image/*" required hidden>
+                </div>
+                <button type="submit" class="btn btn-primary" id="upload-btn">
+                    <i class="fas fa-upload"></i> Upload Image
+                </button>
+                <div class="spinner" id="spinner"></div>
+            </form>
+        </div>
+        
+        {% if image_file %}
+        <div class="image-preview">
+            <h2>Image Preview</h2>
+            <img src="{{ url_for('static', filename=image_file) }}" alt="Uploaded Image">
+            <form method="POST" action="/">
+                <input type="hidden" name="image_file" value="{{ image_file }}">
+                <button type="submit" class="btn btn-secondary">
+                    <i class="fas fa-search"></i> Analyze Image
+                </button>
+            </form>
+        </div>
+        {% endif %}
+        
+        {% if result %}
+        <div class="result-card">
+            <h2>Analysis Result</h2>
+            <div class="prediction-result">
+                <h3>{{ result }}</h3>
+                
+                <div class="disease-info">
+                    {% if "Early Blight" in result %}
+                    <h4><i class="fas fa-info-circle"></i> About Early Blight</h4>
+                    <p>Caused by <em>Alternaria solani</em>. Appears as small, dark lesions with concentric rings on older leaves.</p>
+                    
+                    <div class="treatment">
+                        <h5><i class="fas fa-prescription-bottle-alt"></i> Recommended Treatment:</h5>
+                        <ul>
+                            <li>Apply fungicides containing chlorothalonil or copper-based compounds</li>
+                            <li>Remove and destroy infected leaves</li>
+                            <li>Improve air circulation between plants</li>
+                            <li>Water at the base (avoid wetting foliage)</li>
+                            <li>Rotate crops with non-solanaceous plants</li>
+                        </ul>
+                    </div>
+                    
+                    {% elif "Late Blight" in result %}
+                    <h4><i class="fas fa-info-circle"></i> About Late Blight</h4>
+                    <p>Caused by <em>Phytophthora infestans</em>. Shows as water-soaked lesions that rapidly expand in cool, wet conditions.</p>
+                    
+                    <div class="treatment">
+                        <h5><i class="fas fa-prescription-bottle-alt"></i> Recommended Treatment:</h5>
+                        <ul>
+                            <li>Apply fungicides containing mancozeb or metalaxyl</li>
+                            <li>Destroy infected plants immediately (do not compost)</li>
+                            <li>Avoid overhead irrigation</li>
+                            <li>Use resistant varieties (e.g., 'Defender', 'Sarpo Mira')</li>
+                            <li>Allow 3-year crop rotation</li>
+                        </ul>
+                    </div>
+                    {% elif result == "This is not a potato leaf" %}
+                    <h4><i class="fas fa-info-circle"></i> Non-Potato Leaf Detected</h4>
+                    <p>The uploaded image does not appear to be a potato leaf.</p>
+
+                    <div class="recommendations">
+                        <h5><i class="fas fa-lightbulb"></i> Recommendations:</h5>
+                        <ul>
+                            <li>Please ensure you are uploading an image of a potato leaf.</li>
+                            <li>This system is designed specifically for potato leaf disease detection.</li>
+                            <li>Consider using a different tool or resource for identifying other types of leaves.</li>
+                        </ul>
+                    </div>
+                    
+                    {% elif "Healthy Potato" in result %}
+                    <h4><i class="fas fa-check-circle"></i> Healthy Plant</h4>
+                    <p>No signs of disease detected. Continue with regular care.</p>
+                    
+                    <div class="prevention">
+                        <h5><i class="fas fa-shield-alt"></i> Prevention Tips:</h5>
+                        <ul>
+                            <li>Monitor plants weekly for early signs</li>
+                            <li>Maintain proper spacing (12-15 inches)</li>
+                            <li>Use drip irrigation instead of sprinklers</li>
+                            <li>Apply balanced fertilizer (10-10-10)</li>
+                            <li>Remove weeds that may harbor pathogens</li>
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // DOM Elements
+        const dropArea = document.getElementById('drop-area');
+        const fileInput = document.getElementById('file-input');
+        const fileInfo = document.getElementById('file-info');
+        const fileName = document.getElementById('file-name');
+
+        // Initially hide file info
+        fileInfo.style.display = 'none';
+
+        // Click to select files
+        dropArea.addEventListener('click', () => fileInput.click());
+        
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        // Highlight drop area when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropArea.classList.add('highlight');
+        }
+        
+        function unhighlight() {
+            dropArea.classList.remove('highlight');
+        }
+        
+        // Handle dropped files
+        dropArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            fileInput.files = files;
+            updateFileInfo(files[0]);
+        }
+
+        // Handle selected files
+        fileInput.addEventListener('change', function() {
+            if (this.files.length) {
+                updateFileInfo(this.files[0]);
+            }
+        });
+
+        // Update file info display
+        function updateFileInfo(file) {
+            fileInfo.style.display = 'flex';
+            fileName.textContent = file.name;
+        }
+
+        // Show spinner during processing
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', () => {
+                document.getElementById('spinner').style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
